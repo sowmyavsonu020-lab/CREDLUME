@@ -1,13 +1,16 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 
-const PORT = 3000;
-
-// Middleware
+const PORT = process.env.PORT || 3000;
+ // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Serve frontend files
+app.use(express.static(path.join(__dirname, "..")));
 
 
 // --------------------------------------------------
@@ -302,27 +305,14 @@ function calculateCreditHealth(data) {
 // HOME
 // --------------------------------------------------
 
+// --------------------------------------------------
+// HOME
+// --------------------------------------------------
+
 app.get("/", (req, res) => {
-
-    res.json({
-
-        name: "CREDLUME",
-
-        message:
-            "CREDLUME Credit Health API is running.",
-
-        endpoints: [
-
-            "GET /api/health",
-
-            "POST /api/credit-health",
-
-            "POST /api/recommendations",
-
-            "POST /api/simulate"
-        ]
-    });
+    res.sendFile(path.join(__dirname, "..", "index.html"));
 });
+
 
 
 // --------------------------------------------------
