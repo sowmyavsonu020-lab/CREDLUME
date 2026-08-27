@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CREDLUME | Understand Your Credit</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            CRED<span>LUME</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#factors">Credit Factors</a>
+            <a href="#tips">Tips</a>
+        </div>
+
+        <button class="profile-btn">My Profile</button>
+
+    </nav>
+
+
+    <!-- Main Dashboard -->
+    <main id="dashboard">
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+
+            <div>
+                <p class="small-heading">WELCOME BACK 👋</p>
+
+                <h1>
+                    Understand your credit.
+                    <br>
+                    <span>Improve your future.</span>
+                </h1>
+
+                <p class="description">
+                    CREDLUME helps you understand your credit health
+                    and gives you simple suggestions to improve it.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Score Section -->
+        <section class="dashboard-grid">
+
+            <!-- Credit Score Card -->
+            <div class="score-card">
+
+                <p class="card-label">YOUR CREDIT SCORE</p>
+
+                <div class="score-circle">
+
+                    <div>
+                        <span id="score">75</span>
+                        <small>/100</small>
+                    </div>
+
+                </div>
+
+                <h2 id="scoreStatus">Excellent</h2>
+
+                <p id="scoreMessage">
+                    Your credit health is looking strong.
+                </p>
+
+            </div>
+
+
+            <!-- Suggestion Card -->
+            <div class="suggestion-card">
+
+                <div class="suggestion-icon">💡</div>
+
+                <p class="card-label">CREDLUME SUGGESTION</p>
+
+                <h2 id="suggestionTitle">
+                    Keep your credit utilization low
+                </h2>
+
+                <p id="suggestionText">
+                    Try to keep your credit utilization below 30%.
+                    Lower utilization can help maintain a healthy
+                    credit profile.
+                </p>
+
+                <button onclick="showSuggestion()">
+                    Get Another Suggestion →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Credit Health Analyzer -->
+<section class="score-input-section">
+
+    <h2>Check Your Credit Health</h2>
+
+    <p>
+        Enter your credit details and let CREDLUME analyze your financial health.
+    </p>
+
+    <div class="credit-form">
+
+        <div class="form-group">
+            <label for="creditLimit">Credit Limit (₹)</label>
+
+            <input
+                type="number"
+                id="creditLimit"
+                placeholder="Example: 50000"
+                min="1"
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="outstanding">Outstanding Amount (₹)</label>
+
+            <input
+                type="number"
+                id="outstanding"
+                placeholder="Example: 20000"
+                min="0"
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="latePayments">Late Payments</label>
+
+            <input
+                type="number"
+                id="latePayments"
+                placeholder="Example: 0"
+                min="0"
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="paymentBehaviour">Payment Behaviour</label>
+
+            <select id="paymentBehaviour">
+
+                <option value="full">
+                    Full Payment
+                </option>
+
+                <option value="partial">
+                    Partial Payment
+                </option>
+
+                <option value="minimum">
+                    Minimum Payment
+                </option>
+
+                <option value="late">
+                    Late Payment
+                </option>
+
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="numberOfCards">Number of Credit Cards</label>
+
+            <input
+                type="number"
+                id="numberOfCards"
+                placeholder="Example: 2"
+                min="1"
+            >
+        </div>
+
+    </div>
+
+
+    <button
+        class="analyze-btn"
+        onclick="analyzeCreditHealth()"
+    >
+        Analyze My Credit →
+    </button>
+    <div id="analysisResult" class="analysis-result">
+
+       <h3 id="resultTitle"></h3>
+
+       <p id="resultSummary"></p>
+
+       <div
+           id="recommendationList"
+           class="recommendation-list"
+       ></div>
+
+    </div>
+
+    
+
+    </section>
+<!-- What If Simulator -->
+<section class="simulation-section">
+
+    <div class="section-heading">
+
+        <p class="small-heading">CREDLUME SIMULATOR</p>
+
+        <h2>What if you spend more?</h2>
+
+        <p>
+            See how an additional purchase could affect your credit health.
+        </p>
+
+    </div>
+
+
+    <div class="simulation-card">
+
+        <div class="simulation-input">
+
+            <label for="additionalSpend">
+                Additional Spending (₹)
+            </label>
+
+            <input
+                type="number"
+                id="additionalSpend"
+                placeholder="Example: 10000"
+                min="0"
+            >
+
+        </div>
+
+
+        <button
+            class="simulate-btn"
+            onclick="simulateCreditHealth()"
+        >
+            Simulate Impact →
+        </button>
+
+
+        <div
+            id="simulationResult"
+            class="simulation-result"
+        >
+
+            <h3 id="simulationTitle"></h3>
+
+            <div class="simulation-stats">
+
+                <div>
+                    <span>Current Score</span>
+                    <strong id="beforeScore">--</strong>
+                </div>
+
+                <div>
+                    <span>New Score</span>
+                    <strong id="afterScore">--</strong>
+                </div>
+
+                <div>
+                    <span>Score Change</span>
+                    <strong id="scoreChange">--</strong>
+                </div>
+
+            </div>
+
+
+            <p id="simulationMessage"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Credit Factors -->
+        <section id="factors" class="factors-section">
+
+            <div class="section-heading">
+
+                <p class="small-heading">UNDERSTAND YOUR SCORE</p>
+
+                <h2>What affects your credit?</h2>
+
+                <p>
+                    Your credit score is influenced by several important
+                    financial habits.
+                </p>
+
+            </div>
+
+
+            <div class="factor-grid">
+
+                <div class="factor-card">
+
+                    <div class="factor-icon">💳</div>
+
+                    <h3>Payment History</h3>
+
+                    <div class="progress">
+                        <div class="progress-fill payment"></div>
+                    </div>
+
+                    <p>Pay your bills and EMIs on time.</p>
+
+                </div>
+
+
+                <div class="factor-card">
+
+                    <div class="factor-icon">📊</div>
+
+                    <h3>Credit Utilization</h3>
+
+                    <div class="progress">
+                        <div class="progress-fill utilization"></div>
+                    </div>
+
+                    <p>Avoid using too much of your available credit.</p>
+
+                </div>
+
+
+                <div class="factor-card">
+
+                    <div class="factor-icon">📅</div>
+
+                    <h3>Credit History</h3>
+
+                    <div class="progress">
+                        <div class="progress-fill history"></div>
+                    </div>
+
+                    <p>A longer responsible credit history can help.</p>
+
+                </div>
+
+
+                <div class="factor-card">
+
+                    <div class="factor-icon">🔄</div>
+
+                    <h3>Credit Mix</h3>
+
+                    <div class="progress">
+                        <div class="progress-fill mix"></div>
+                    </div>
+
+                    <p>A healthy mix of credit types may be beneficial.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tips -->
+        <section id="tips" class="tips-section">
+
+            <div class="section-heading">
+
+                <p class="small-heading">SMART CREDIT HABITS</p>
+
+                <h2>Simple ways to improve</h2>
+
+            </div>
+
+
+            <div class="tips-grid">
+
+                <div class="tip">
+                    <span>01</span>
+                    <div>
+                        <h3>Pay on time</h3>
+                        <p>Never miss your important payment dates.</p>
+                    </div>
+                </div>
+
+
+                <div class="tip">
+                    <span>02</span>
+                    <div>
+                        <h3>Watch your utilization</h3>
+                        <p>Try not to use most of your available credit.</p>
+                    </div>
+                </div>
+
+
+                <div class="tip">
+                    <span>03</span>
+                    <div>
+                        <h3>Avoid unnecessary applications</h3>
+                        <p>Apply for credit only when you actually need it.</p>
+                    </div>
+                </div>
+
+
+                <div class="tip">
+                    <span>04</span>
+                    <div>
+                        <h3>Monitor your credit</h3>
+                        <p>Regularly check your credit information for errors.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="logo">
+            CRED<span>LUME</span>
+        </div>
+
+        <p>
+            Understand your credit. Build your future.
+        </p>
+
+        <p class="copyright">
+            © 2026 CREDLUME
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
